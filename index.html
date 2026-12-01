@@ -9,8 +9,18 @@
   <title>GEEK ARSENAL · 设备档案</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0b09'/%3E%3Cpath d='M6 6h7M6 6v7M26 26h-7M26 26v-7' stroke='%23ff8a3d' stroke-width='2.5' fill='none'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%23ff8a3d'/%3E%3C/svg%3E">
   <script>
-    // 首帧前套用已保存的主题，避免先闪一下默认配色
-    try { var t = localStorage.getItem('ga.theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    // 首帧前套用已保存的主题与配色方案，避免先闪一下默认配色
+    try {
+      var t = localStorage.getItem('ga.theme');
+      if (t) {
+        document.documentElement.dataset.theme = t;
+        var bg = { ember: '#0d0b09', acid: '#08090a', aurora: '#0a0a16', graphite: '#0b0d13', paper: '#f4f1ea' }[t];
+        var mc = document.querySelector('meta[name="theme-color"]');
+        var ms = document.querySelector('meta[name="color-scheme"]');
+        if (mc && bg) mc.setAttribute('content', bg);
+        if (ms) ms.setAttribute('content', t === 'paper' ? 'light' : 'dark');
+      }
+    } catch (e) {}
   </script>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/data.js" defer></script>
@@ -33,6 +43,7 @@
       <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
       <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
       <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
       <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
       <symbol id="i-unlink" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/><path d="M3 3l18 18"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -42,6 +53,10 @@
       <symbol id="i-rows" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
       <symbol id="i-doc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
       <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+      <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
       <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></symbol>
       <symbol id="i-memory" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="9" rx="1.5"/><path d="M6 16v3M10 16v3M14 16v3M18 16v3M6.5 10.5h2v2h-2zM11 10.5h2v2h-2zM15.5 10.5h2v2h-2z"/></symbol>
       <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
@@ -62,7 +77,7 @@
         <span class="brand__mark" aria-hidden="true"><i></i></span>
         <div>
           <h1 class="brand__name">GEEK<b>//</b>ARSENAL</h1>
-          <p class="brand__sub mono"><span id="siteVersion">v2026.10</span> · 设备档案 · 2006–2026</p>
+          <p class="brand__sub mono"><span id="siteVersion">v2026.12</span> · 设备档案 · 2006–2026</p>
         </div>
       </div>
       <button type="button" class="cmd" id="cmdOpen" aria-haspopup="dialog" aria-controls="palette">
@@ -72,6 +87,7 @@
       </button>
       <div class="top__right">
         <div class="themes" id="themes" role="group" aria-label="配色主题"></div>
+        <button type="button" class="theme-cycle" id="themeCycle" title="切换配色（T）" aria-label="切换配色主题"></button>
         <span class="clock mono" id="clock" aria-hidden="true">--:--:--</span>
       </div>
     </header>
@@ -100,6 +116,9 @@
     </div>
   </div>
 
-  <div class="toast mono" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast mono" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast__msg" id="toastMsg"></span>
+    <button type="button" class="toast__act" id="toastAct" hidden></button>
+  </div>
 </body>
 </html>

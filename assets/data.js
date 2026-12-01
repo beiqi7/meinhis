@@ -6,7 +6,7 @@
 //   accent: cyan | violet | lime | amber | rose | slate
 'use strict';
 
-const SITE = { version: '2026.10', name: 'GEEK ARSENAL', since: 2006 };
+const SITE = { version: '2026.12', name: 'GEEK ARSENAL', since: 2006 };
 
 const TABS = [
   {
@@ -685,6 +685,46 @@ const DEVICES = [
     ],
     "footL": "日常主力通信",
     "footR": "Flagship Tier"
+  },
+  {
+    "id": "iphone-se-3",
+    "tab": "mobile",
+    "status": "active",
+    "group": "现役主力与特种",
+    "accent": "amber",
+    "badge": "COMPACT IOS // DUAL ESIM",
+    "flag": "2026.12 新入列",
+    "title": "Apple iPhone SE (第3代 · 美版 64GB)",
+    "sub": "4GB LPDDR4X + 64GB NVMe / Apple A15 Bionic · 末代实体 Home 键 4.7\" LCD 小屏",
+    "tags": "apple iphone se 3 se3 第3代 a2595 us 美版 64g a15 bionic ios touch id home 4.7 lcd 小屏 esim 5g x57 lightning 苹果 现役 新机",
+    "specs": [
+      [
+        "CPU",
+        "Apple A15 Bionic（TSMC 5nm N5P：2× Avalanche 性能核 3.23GHz + 4× Blizzard 能效核 2.02GHz，32MB 系统级缓存，4 核 Apple GPU，16 核神经网络引擎 15.8 TOPS）"
+      ],
+      [
+        "RAM/ROM",
+        "4GB LPDDR4X + 64GB NVMe"
+      ],
+      [
+        "屏幕",
+        "4.7\" Retina HD IPS LCD (1334×750, 326 PPI, 60Hz, P3 广色域, 原彩显示, 625nits 典型亮度, 全程 DC 无频闪)"
+      ],
+      [
+        "摄像头",
+        "12MP 28mm F1.8 广角 OIS 后置（深度融合 / 智能 HDR 4 / 摄影风格 / 4K 60fps 录像）+ 7MP F2.2 前置"
+      ],
+      [
+        "重量",
+        "144g · 138.4 × 67.3 × 7.3mm"
+      ],
+      [
+        "其他",
+        "美版 A2595 · 实体 nano-SIM + 双 eSIM 支持 · Qualcomm Snapdragon X57 5G 基带 (Sub-6GHz) · 2018mAh 电池（20W PD 有线快充 / Qi 无线充）· Touch ID 实体 Home 键 · Lightning 接口 · Wi-Fi 6 · IP67 防尘防水 · iOS 生态与海外 eSIM 轻量小屏终端"
+      ]
+    ],
+    "footL": "末代实体 Home 键护眼 LCD + A15 小钢炮",
+    "footR": "US A2595 · iOS"
   },
   {
     "id": "sharp-aquos-r8",
@@ -2638,7 +2678,8 @@ const HISTORY = [
     "body": [
       "台式机调换 (2026.10)：两台台式机对调内存与电源，NODE-02 换上光威 32GB 3600C18（收紧至 DDR4 3600 CL16-18-18-36）与长城 850W 铂金电源，台电 32GB 与航嘉 750W 换到 NODE-01；NODE-02 的 WD5000AAKX-001CA0 换成闲置的铨兴 P300 512G NVMe，蓝盘下机进仓储。",
       "AM4 平台出手：NODE-01 的 R7 5700X + 华擎 B450M-HDV R1.0 + 台电 32GB DDR4 打包 1500 元卖出，从 2020 年 R5 2600 起用的 B450M 主板就此退役；4070 SUPER 与硬盘留用。",
-      "主力机换 AM5：AMD Ryzen™ 7 9800X3D (Zen 5, 8C/16T, 96MB 3D V-Cache) + 影驰 B650M Wi-Fi 黑武士 PLUS V2 + 金邦 32GB (16G×2) DDR5-4800 美光颗粒（运行 DDR5-5600 CL38）+ ASUS Dual 雪豹 RTX 4070 SUPER EVO OC 12GB + 梵想 S790E 1T（恢复 PCIe 4.0 满速）+ 幻隐 HS2000 1T + ORICO Y20 1T + 新增 WD Green SN3000 1T + 新购长城华夏·汉 850W 全模组电源；WD10EZEX 机械盘下机进仓储，航嘉 750W 出手。"
+      "主力机换 AM5：AMD Ryzen™ 7 9800X3D (Zen 5, 8C/16T, 96MB 3D V-Cache) + 影驰 B650M Wi-Fi 黑武士 PLUS V2 + 金邦 32GB (16G×2) DDR5-4800 美光颗粒（运行 DDR5-5600 CL38）+ ASUS Dual 雪豹 RTX 4070 SUPER EVO OC 12GB + 梵想 S790E 1T（恢复 PCIe 4.0 满速）+ 幻隐 HS2000 1T + ORICO Y20 1T + 新增 WD Green SN3000 1T + 新购长城华夏·汉 850W 全模组电源；WD10EZEX 机械盘下机进仓储，航嘉 750W 出手。",
+      "iOS 小屏补位 (2026.12)：新增美版 Apple iPhone SE (第3代 · A2595 · 64GB)，以 A15 Bionic + 4.7 英寸护眼 LCD + 实体 Touch ID + 实体 nano-SIM / 双 eSIM 补齐阵营中的 iOS 生态与轻量化海外通信节点。"
     ]
   },
   {
@@ -2883,7 +2924,7 @@ const TOPO_SEED = {
       "id": "x9",
       "dev": "oppo-find-x9",
       "x": 0.78,
-      "y": 0.03,
+      "y": 0.02,
       "sz": 4,
       "accent": "rose",
       "title": "Find X9 Pro",
@@ -2891,10 +2932,21 @@ const TOPO_SEED = {
       "note": "AX5400 Wi-Fi"
     },
     {
+      "id": "se3",
+      "dev": "iphone-se-3",
+      "x": 0.78,
+      "y": 0.14,
+      "sz": 4,
+      "accent": "amber",
+      "title": "iPhone SE 3",
+      "sub": "A15 · US 64G",
+      "note": "AX5400 Wi-Fi 6"
+    },
+    {
       "id": "r8",
       "dev": "sharp-aquos-r8",
       "x": 0.78,
-      "y": 0.16,
+      "y": 0.26,
       "sz": 4,
       "accent": "rose",
       "title": "AQUOS R8 Pro",
@@ -2905,7 +2957,7 @@ const TOPO_SEED = {
       "id": "xp5",
       "dev": "sony-xperia-5",
       "x": 0.78,
-      "y": 0.29,
+      "y": 0.38,
       "sz": 4,
       "accent": "rose",
       "title": "Xperia 5 III",
@@ -2916,7 +2968,7 @@ const TOPO_SEED = {
       "id": "g7",
       "dev": "lg-g7-thinq",
       "x": 0.78,
-      "y": 0.42,
+      "y": 0.50,
       "sz": 4,
       "accent": "rose",
       "title": "LG G7 ThinQ",
@@ -2927,7 +2979,7 @@ const TOPO_SEED = {
       "id": "pad",
       "dev": "lenovo-xiaoxin-pad",
       "x": 0.78,
-      "y": 0.55,
+      "y": 0.62,
       "sz": 4,
       "accent": "rose",
       "title": "小新 Pad Pro 12.7",
@@ -2938,7 +2990,7 @@ const TOPO_SEED = {
       "id": "wish",
       "dev": "sharp-aquos-wish3",
       "x": 0.78,
-      "y": 0.68,
+      "y": 0.74,
       "sz": 4,
       "accent": "rose",
       "title": "AQUOS wish3",
@@ -2949,7 +3001,7 @@ const TOPO_SEED = {
       "id": "paw",
       "dev": "acer-pawbo-p52",
       "x": 0.78,
-      "y": 0.81,
+      "y": 0.86,
       "sz": 4,
       "dim": true,
       "accent": "rose",
@@ -3017,6 +3069,11 @@ const TOPO_SEED = {
     {
       "a": "ax",
       "b": "x9",
+      "kind": "wifi"
+    },
+    {
+      "a": "ax",
+      "b": "se3",
       "kind": "wifi"
     },
     {
