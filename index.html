@@ -75,9 +75,9 @@
     <header class="top">
       <div class="brand">
         <span class="brand__mark" aria-hidden="true"><i></i></span>
-        <div>
+        <div class="brand__txt">
           <h1 class="brand__name">GEEK<b>//</b>ARSENAL</h1>
-          <p class="brand__sub mono"><span id="siteVersion">v2026.12</span> · 设备档案 · 2006–2026</p>
+          <p class="brand__sub mono"><span id="siteVersion">v2026.12</span> · 设备档案<span class="brand__yr"> · 2006–2026</span></p>
         </div>
       </div>
       <button type="button" class="cmd" id="cmdOpen" aria-haspopup="dialog" aria-controls="palette">
@@ -109,7 +109,10 @@
         <button type="button" class="palette__clear" id="qClear" hidden title="清空搜索词" aria-label="清空搜索词">
           <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
         </button>
-        <kbd class="mono">Esc</kbd>
+        <button type="button" class="palette__close" data-close title="关闭搜索（Esc）" aria-label="关闭搜索">
+          <kbd class="mono">Esc</kbd>
+          <span class="palette__close-txt">取消</span>
+        </button>
       </div>
       <div class="palette__list" id="paletteList" role="listbox" aria-label="搜索结果"></div>
       <div class="palette__foot mono"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>

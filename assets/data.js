@@ -695,8 +695,8 @@ const DEVICES = [
     "badge": "COMPACT IOS // DUAL ESIM",
     "flag": "2026.12 新入列",
     "title": "Apple iPhone SE (第3代 · 美版 64GB)",
-    "sub": "4GB LPDDR4X + 64GB NVMe / Apple A15 Bionic · 末代实体 Home 键 4.7\" LCD 小屏",
-    "tags": "apple iphone se 3 se3 第3代 a2595 us 美版 64g a15 bionic ios touch id home 4.7 lcd 小屏 esim 5g x57 lightning 苹果 现役 新机",
+    "sub": "4GB LPDDR4X + 64GB NVMe / Apple A15 Bionic · 午夜色 (黑) · 末代实体 Home 键 4.7\" LCD 小屏",
+    "tags": "apple iphone se 3 se3 第3代 a2595 us 美版 64g 午夜色 黑色 midnight a15 bionic ios touch id home 4.7 lcd 小屏 esim 5g x57 lightning 苹果 现役 新机",
     "specs": [
       [
         "CPU",
@@ -708,7 +708,7 @@ const DEVICES = [
       ],
       [
         "屏幕",
-        "4.7\" Retina HD IPS LCD (1334×750, 326 PPI, 60Hz, P3 广色域, 原彩显示, 625nits 典型亮度, 全程 DC 无频闪)"
+        "4.7\" Retina HD IPS LCD (1334×750, 326 PPI, 60Hz, P3 广色域, 原彩显示, 625nits 典型亮度, 1400:1 对比度, 全程 DC 无频闪)"
       ],
       [
         "摄像头",
@@ -716,7 +716,7 @@ const DEVICES = [
       ],
       [
         "重量",
-        "144g · 138.4 × 67.3 × 7.3mm"
+        "144g · 138.4 × 67.3 × 7.3mm · 午夜色（黑）"
       ],
       [
         "其他",

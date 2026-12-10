@@ -142,24 +142,31 @@
     ['HP Elite Dragonfly 13.5', 'mobile-01'], ['HP Elite Dragonfly', 'mobile-01'], ['HP Dragonfly', 'mobile-01'],
     ['玄派 玄智星墨影', 'mobile-02'], ['玄智星墨影', 'mobile-02'],
     ['OPPO Find X9 Pro 5G', 'oppo-find-x9'], ['Find X9 Pro', 'oppo-find-x9'],
-    ['Apple iPhone SE (第3代 · A2595 · 64GB)', 'iphone-se-3'], ['Apple iPhone SE (第3代 · 美版 64GB)', 'iphone-se-3'], ['iPhone SE 3', 'iphone-se-3'],
+    ['Apple iPhone SE (第3代 · A2595 · 64GB)', 'iphone-se-3'], ['Apple iPhone SE (第3代 · 美版 64GB)', 'iphone-se-3'], ['iPhone SE (第 3 代)', 'iphone-se-3'], ['iPhone SE 3', 'iphone-se-3'], ['iPhone SE3', 'iphone-se-3'],
     ['nubia Z60S Pro', 'nubia-z60s-pro'], ['Z60S Pro', 'nubia-z60s-pro'],
     ['LG G7 ThinQ', 'lg-g7-thinq'], ['LG G7', 'lg-g7-thinq'], ['G7 Quad DAC', 'lg-g7-thinq'],
     ['铨兴 酷芯客 P300', 'node-02'], ['铨兴 P300', 'node-02'],
     ['蜗牛星际', 'star-snail-4-bay'],
     ['Quadro P400', 'quadro-p400-2gb'],
-    ['R7 240', 'sapphire-radeon-r7'],
+    ['蓝宝石 R7 240', 'sapphire-radeon-r7'], ['R7 240', 'sapphire-radeon-r7'],
     ['RX 6600', 'radeon-rx-6600'],
     ['WD10EZEX-08WN4A0', 'wd10ezex-wd-blue'], ['WD10EZEX', 'wd10ezex-wd-blue'],
     ['WD5000AAKX-001CA0', 'wd5000aakx-wd-blue'], ['WD5000AAKX', 'wd5000aakx-wd-blue'],
-    ['航嘉 JUMPER 750', 'huntkey-jumper-750'], ['航嘉 750W', 'huntkey-jumper-750'],
-    ['科脑 X99-D3M4', 'x99-d3m4'], ['X99-D3M4', 'x99-d3m4'],
-    ['E5-2666 v3', 'xeon-e5-2666-v3'], ['E5-2686 v4', 'xeon-e5-2686-v4'],
+    ['航嘉 JUMPER 750', 'huntkey-jumper-750'], ['JUMPER 750', 'huntkey-jumper-750'], ['航嘉 750W', 'huntkey-jumper-750'],
+    ['B450M-HDV R1.0', 'am4-5700x-b450m-hdv'], ['Ryzen 7 5700X', 'am4-5700x-b450m-hdv'], ['R7 5700X', 'am4-5700x-b450m-hdv'],
     ['Ryzen 5 2600', 'ryzen-5-2600'], ['R5 2600', 'ryzen-5-2600'],
-    ['R7 5700X', 'am4-5700x-b450m-hdv'], ['Ryzen 7 5700X', 'am4-5700x-b450m-hdv'],
-    ['Q6600', 'core-2-quad'], ['E7500', 'core-2-duo'], ['E3200', 'celeron-e3200']
+    ['E5-2686 v4', 'xeon-e5-2686-v4'], ['2686 v4', 'xeon-e5-2686-v4'],
+    ['E5-2666 v3', 'xeon-e5-2666-v3'], ['2666 v3', 'xeon-e5-2666-v3'],
+    ['科脑 X99-D3M4', 'x99-d3m4'], ['X99-D3M4', 'x99-d3m4'],
+    ['联想 G41', 'g41-oem'], ['Q6600', 'core-2-quad'], ['E7500', 'core-2-duo'], ['E3200', 'celeron-e3200'],
+    ['3dfx Voodoo', 'pentium-ii-3dfx']
   ]);
-  const XREF_ALT = [...XREF_MAP.keys()].sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const XREF_ALT = [...XREF_MAP.keys()].sort((a, b) => b.length - a.length).map(k => {
+    const pre = /^[A-Za-z0-9]/.test(k) ? '(?<![A-Za-z0-9-])' : '';
+    const suf = /[A-Za-z0-9]$/.test(k) ? '(?![A-Za-z0-9-])' : '';
+    return pre + escRe(k) + suf;
+  }).join('|');
   const XREF_RE = new RegExp(`(${XREF_ALT})`, 'g');
   const NUM_SRC = '\\d+(?:\\.\\d+)?\\s?(?:GT\\/s|MT\\/s|GB\\/s|MB\\/s|Gbps|Gb\\/s|GbE|Mbit\\/s|TFLOPS|TOPS|CUDA|RPM|GHz|MHz|kHz|mAh|TBW|TB|GB|Gb|MB|KB|Wh|nits?|MP|PPI|DPI|IPS|fps|nm|mm|µm|ms|Hz|kg|dBV\\/Pa|dBi|dB|Vrms|gf|CUs?|EUs?|W|V|g|Ω|层|核|线程|相)(?![A-Za-z])';
   const TOKEN_RE = new RegExp(`(${XREF_ALT})|(${NUM_SRC})`, 'g');
@@ -275,8 +282,28 @@
   }
 
   // ---------- 分区栏 / 状态栏 ----------
+  const TOPO_OK_IDS = new Set(TOPO_SEED.nodes.map(n => n.id));
+  function topoMeta() {
+    try {
+      const raw = JSON.parse(store.get(TOPO_KEY) || 'null');
+      if (raw && Array.isArray(raw.nodes) && Array.isArray(raw.links)) {
+        const savedIds = new Set(raw.nodes.filter(p => p && TOPO_OK_IDS.has(p.id) && Number.isFinite(p.x) && Number.isFinite(p.y)).map(p => p.id));
+        const links = raw.links.filter(l => l && TOPO_OK_IDS.has(l.a) && TOPO_OK_IDS.has(l.b) && l.a !== l.b);
+        if (links.length) {
+          let extra = 0;
+          TOPO_SEED.links.forEach(sl => {
+            if ((!savedIds.has(sl.a) || !savedIds.has(sl.b)) && !links.some(x => x.a === sl.a && x.b === sl.b)) extra++;
+          });
+          return { custom: true, linkCount: links.length + extra };
+        }
+        return { custom: true, linkCount: TOPO_SEED.links.length };
+      }
+    } catch (e) { /* 忽略 */ }
+    return { custom: false, linkCount: TOPO_SEED.links.length };
+  }
   const distOf = list => STATUS_ORDER.map(s => [s, list.filter(d => d.status === s).length]).filter(([, n]) => n);
   function renderSectors() {
+    const tm = topoMeta();
     $('#sectors').innerHTML = `<div class="sectors__label"><span>SECTORS</span><span>${pad2(TABS.length)}</span></div>` + TABS.map(t => {
       const items = BY_TAB[t.id];
       const on = state.tab === t.id;
@@ -285,7 +312,7 @@
         n = pad2(items.length);
         extra = `<span class="sector__bar" aria-hidden="true">${distOf(items).map(([s, c]) => `<i data-st="${s}" style="flex:${c}"></i>`).join('')}</span>`;
       } else if (t.id === 'topology') {
-        extra = `<span class="sector__note" id="sectorTopoNote">${TOPO_SEED.nodes.length} 节点 · ${TOPO_SEED.links.length} 链路</span>`;
+        extra = `<span class="sector__note" id="sectorTopoNote">${TOPO_SEED.nodes.length} 节点 · ${tm.linkCount} 链路</span>`;
       } else {
         n = pad2(items.length);
         extra = `<span class="sector__note">${Math.floor(Math.min(...ERAS.map(e => e.a)))} → 至今</span>`;
@@ -300,12 +327,14 @@
       return `<button type="button" class="status__seg" data-st-jump="${s}" data-st="${s}" aria-pressed="${pressed}" title="点击筛选「${esc(stLabel(s))}」设备"><i class="led"></i>${esc(stLabel(s))} ${n}</button>`;
     }).join('');
     const canMode = hasItems(state.tab);
+    const fullOn = canMode && state.mode === 'full';
     const modeLabel = state.mode === 'full' ? '清单' : (state.tab === 'history' ? '全文' : '全规格');
     $('#status').innerHTML = `<span class="status__seg status__on" data-st="active"><i class="led"></i>LINK OK</span>
       <span class="status__seg">${DEVICES.length} DEVICES · ${ERAS.length} ERAS</span>${segs}
-      <span class="status__keys"><button type="button" id="statusSearch"><kbd>Ctrl K</kbd>搜索</button><span><kbd>1-7</kbd>分区</span><span><kbd>J</kbd><kbd>K</kbd>上下</span>${canMode ? `<button type="button" id="statusMode"><kbd>E</kbd>${modeLabel}</button>` : ''}<button type="button" id="statusTheme"><kbd>T</kbd>配色</button></span>`;
+      <span class="status__keys"><button type="button" id="statusSearch"><kbd>Ctrl K</kbd>搜索</button><span><kbd>1-7</kbd>分区</span><span><kbd>J</kbd><kbd>K</kbd>上下</span>${canMode ? `<button type="button" id="statusMode" aria-pressed="${fullOn}"><kbd>E</kbd>${modeLabel}</button>` : ''}<button type="button" id="statusTheme"><kbd>T</kbd>配色</button></span>`;
   }
   function tickClock() {
+    if (document.hidden) return;
     const el = $('#clock');
     const d = new Date();
     el.textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
@@ -364,15 +393,18 @@
   }
   const emptyHTML = msg => `<div class="empty">${icon('search')}${esc(msg)}</div>`;
 
-  // 编年史时间轴：按起止年份等比铺开
+  // 编年史时间轴：按起止年份等比铺开，短时期保底最小宽度以便悬停与点击
   function trackHTML() {
     const lo = Math.floor(Math.min(...ERAS.map(e => e.a))), hi = Math.max(...ERAS.map(e => e.b));
-    const pct = v => ((v - lo) / (hi - lo) * 100).toFixed(2);
+    const numPct = v => (v - lo) / (hi - lo) * 100;
     const ticks = [lo];
     for (let y = Math.ceil((lo + 1) / 5) * 5; y < hi - 2; y += 5) ticks.push(y);
-    const segs = ERAS.slice().reverse().map(e => `<button type="button" class="seg" data-pick="${e.id}" data-ac="${accentOf(e)}" aria-current="${state.sel.history === e.id}"
-      style="left:${pct(e.a)}%;width:${(pct(e.b) - pct(e.a)).toFixed(2)}%" title="P${e.p} · ${esc(e.from)} – ${esc(e.to)}（${esc(e.spanText)}）" aria-label="Period ${e.p}：${esc(e.from)} 至 ${esc(e.to)}"></button>`).join('');
-    return `<div class="track"><span class="track__line"></span>${segs}${ticks.map(y => `<span class="track__tick" style="left:${pct(y)}%">${y}</span>`).join('')}<span class="track__tick end" style="left:100%">NOW</span></div>`;
+    const segs = ERAS.slice().reverse().map(e => {
+      const a = numPct(e.a), w = Math.max(2.2, numPct(e.b) - a), l = Math.max(0, Math.min(a, 100 - w));
+      return `<button type="button" class="seg" data-pick="${e.id}" data-ac="${accentOf(e)}" aria-current="${state.sel.history === e.id}"
+        style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%" title="P${e.p} · ${esc(e.from)} – ${esc(e.to)}（${esc(e.spanText)}）" aria-label="Period ${e.p}：${esc(e.from)} 至 ${esc(e.to)}"></button>`;
+    }).join('');
+    return `<div class="track"><span class="track__line"></span>${segs}${ticks.map(y => `<span class="track__tick" style="left:${numPct(y).toFixed(2)}%">${y}</span>`).join('')}<span class="track__tick end" style="left:100%">NOW</span></div>`;
   }
 
   function listCountText() {
@@ -541,12 +573,23 @@
       setTimeout(() => { scan.classList.remove('on'); b.classList.remove('fresh'); }, 900);
     }
   }
-  // 只更新选中态与检视器，不重绘清单（保留清单滚动位置）
+  // 只更新选中态与检视器，不重绘清单（保留清单滚动位置）；全规格模式下定位到对应卡片
   function select(id, opts = {}) {
     const d = BY_ID.get(id);
     if (!d || d.tab !== state.tab) return;
     state.sel[state.tab] = id;
     stage.querySelectorAll('[data-pick]').forEach(el => el.setAttribute('aria-current', String(el.dataset.pick === id)));
+    if (state.mode === 'full') {
+      const card = $(`.dossier[data-id="${CSS.escape(id)}"]`, stage);
+      if (card && opts.scroll !== false) {
+        card.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+        card.classList.remove('ping-card');
+        void card.offsetWidth;
+        card.classList.add('ping-card');
+      }
+      persist(false);
+      return;
+    }
     renderInspector(true);
     const row = $(`.row[data-pick="${CSS.escape(id)}"]`, stage);
     if (row && opts.scroll !== false) row.scrollIntoView({ block: 'nearest' });
@@ -687,11 +730,37 @@
   const LINK_C = { wan: 'var(--amber)', lan: 'var(--sky)', wifi: 'var(--violet)', data: 'var(--green)', idle: 'var(--ink-4)', user: 'var(--rose)' };
   const NODE_AC = { sky: 'sky', green: 'green', violet: 'violet', amber: 'amber', rose: 'rose', slate: 'slate' };
 
+  function resetTopology(goIfAway) {
+    const prev = store.get(TOPO_KEY);
+    store.del(TOPO_KEY);
+    renderSectors();
+    if (state.tab === 'topology') renderStage();
+    else if (goIfAway) go('topology');
+    if (prev) {
+      toast('已恢复默认拓扑', {
+        action: {
+          label: '撤回',
+          run: () => {
+            store.set(TOPO_KEY, prev);
+            renderSectors();
+            if (state.tab === 'topology') renderStage();
+            toast('已还原自定义拓扑');
+          }
+        },
+        duration: 4200
+      });
+    } else {
+      toast('当前已是默认拓扑');
+    }
+  }
+
   function topologyHTML() {
     const t = tabOf('topology');
+    const defV = matchMedia('(max-width: 767px)').matches ? 'list' : 'canvas';
+    const tm = topoMeta();
     const lg = (k, label, dash) => `<button type="button" class="lg-btn" data-lg-kind="${k}" aria-pressed="false" title="点击按「${label}」高亮或筛选链路"><i class="${dash ? 'dash' : ''}" style="--c:${LINK_C[k]}"></i>${label}</button>`;
-    return `<section class="pane topo" id="topoPane" aria-label="${esc(t.label)}">
-      <div class="topo__hd"><div><div class="list__idx">SECTOR ${t.idx} / ${pad2(TABS.length)} · <span id="topoStats">${TOPO_SEED.nodes.length} 节点 · ${TOPO_SEED.links.length} 链路</span></div>
+    return `<section class="pane topo" id="topoPane" data-topo-view="${defV}" aria-label="${esc(t.label)}">
+      <div class="topo__hd"><div><div class="list__idx">SECTOR ${t.idx} / ${pad2(TABS.length)} · <span id="topoStats">${TOPO_SEED.nodes.length} 节点 · ${tm.linkCount} 链路</span></div>
         <h2 class="list__title">${esc(t.label)}</h2>
         <p class="topo__desc">T7 OpenWrt 做主 · 8 口交换机下联台式 · AX5400 供手机笔电（含 iPhone SE 3）· T7 中继与 Pawbo 暂闲置<span class="topo-hint"> · 拖节点 / 拉线 / 点线拆线 / 双击节点看档案</span></p></div>
         <div class="legend">${lg('wan', '上行')}${lg('lan', '有线 1G')}${lg('wifi', '无线', 1)}${lg('idle', '闲置', 1)}${lg('user', '手拉')}
@@ -702,10 +771,10 @@
             <button type="button" data-zoom="fit" title="缩放适配当前窗口" aria-label="适配窗口">${icon('fit')}</button>
           </div>
           <div class="seg-ctl topo-view-ctl" role="group" aria-label="拓扑视图">
-            <button type="button" data-topo-v="list" aria-pressed="true">${icon('rows')}<span>链路表</span></button>
-            <button type="button" data-topo-v="canvas" aria-pressed="false">${icon('topology')}<span>画布</span></button>
+            <button type="button" data-topo-v="canvas" aria-pressed="${defV === 'canvas'}">${icon('topology')}<span>画布</span></button>
+            <button type="button" data-topo-v="list" aria-pressed="${defV === 'list'}">${icon('rows')}<span>链路表</span></button>
           </div>
-          <button type="button" class="ibtn" id="topoReset" style="border-color:var(--line-2)">${icon('reset')}<span>重置</span></button></div>
+          <button type="button" class="ibtn${tm.custom ? ' ibtn--pri' : ''}" id="topoReset" style="border-color:var(--line-2)" title="恢复默认节点位置与链路">${icon('reset')}<span>重置</span></button></div>
       </div>
       <div class="topo-list" id="topoList" role="list" aria-label="网络连接关系"></div>
       <div class="topo-stage" id="topoStage"><div class="topo-wrap" id="topoWrap"><div class="topo-canvas" id="topoCanvas">
@@ -715,7 +784,7 @@
   }
 
   function bindTopology() {
-    const pane = $('#topoPane'), stageEl = $('#topoStage'), wrap = $('#topoWrap'), canvas = $('#topoCanvas'), svg = $('#topoWires'), box = $('#topoNodes'), list = $('#topoList');
+    const pane = $('#topoPane'), stageEl = $('#topoStage'), wrap = $('#topoWrap'), canvas = $('#topoCanvas'), svg = $('#topoWires'), box = $('#topoNodes'), list = $('#topoList'), resetBtn = $('#topoReset');
     if (!canvas) return;
     const seed = () => ({ nodes: TOPO_SEED.nodes.map(n => Object.assign({}, n)), links: TOPO_SEED.links.map(l => Object.assign({}, l)) });
     let model = seed();
@@ -740,7 +809,10 @@
         }
       }
     } catch (e) { model = seed(); }
-    const save = () => store.set(TOPO_KEY, JSON.stringify({ nodes: model.nodes.map(n => ({ id: n.id, x: n.x, y: n.y })), links: model.links }));
+    const save = () => {
+      store.set(TOPO_KEY, JSON.stringify({ nodes: model.nodes.map(n => ({ id: n.id, x: n.x, y: n.y })), links: model.links }));
+      if (resetBtn) resetBtn.classList.add('ibtn--pri');
+    };
     const NAMES = new Map(model.nodes.map(n => [n.id, n.title]));
     const DEVS = new Map(model.nodes.filter(n => n.dev && BY_ID.has(n.dev)).map(n => [n.id, n.dev]));
     const nameOf = id => NAMES.get(id) || id;
@@ -792,9 +864,25 @@
       const r = el.getBoundingClientRect();
       return { x: (r.left + r.width / 2 - base.left) / zoom, y: (r.top + r.height / 2 - base.top) / zoom };
     };
-    const curve = (a, b) => {
-      const dx = Math.max(48, Math.abs(b.x - a.x) * .42);
-      return `M${a.x.toFixed(1)} ${a.y.toFixed(1)}C${(a.x + dx).toFixed(1)} ${a.y.toFixed(1)},${(b.x - dx).toFixed(1)} ${b.y.toFixed(1)},${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+    const curve = (a, b, w) => {
+      const dx = Math.max(44, Math.abs(b.x - a.x) * .42);
+      const clampX = x => w ? Math.max(10, Math.min(w - 10, x)) : x;
+      return `M${a.x.toFixed(1)} ${a.y.toFixed(1)}C${clampX(a.x + dx).toFixed(1)} ${a.y.toFixed(1)},${clampX(b.x - dx).toFixed(1)} ${b.y.toFixed(1)},${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+    };
+    // 同列上下排布的节点（如互联网 → 主路由）走上下边沿直连，避免连线绕出画布左边界或斜穿卡片
+    const wirePath = (idA, idB, base, w) => {
+      const elA = nodeEls.get(idA), elB = nodeEls.get(idB);
+      const pOut = ports.get(idA + ':out'), pIn = ports.get(idB + ':in');
+      if (!elA || !elB || !pOut || !pIn) return '';
+      const ra = elA.getBoundingClientRect(), rb = elB.getBoundingClientRect();
+      if (ra.left < rb.right + 16 * zoom && rb.left < ra.right + 16 * zoom && Math.abs((rb.top + rb.height / 2) - (ra.top + ra.height / 2)) > 24 * zoom) {
+        const down = rb.top >= ra.top;
+        const ax = (ra.left + ra.width / 2 - base.left) / zoom, ay = ((down ? ra.bottom : ra.top) - base.top) / zoom;
+        const bx = (rb.left + rb.width / 2 - base.left) / zoom, by = ((down ? rb.top : rb.bottom) - base.top) / zoom;
+        const dy = Math.max(22, Math.abs(by - ay) * .4) * (down ? 1 : -1);
+        return `M${ax.toFixed(1)} ${ay.toFixed(1)}C${ax.toFixed(1)} ${(ay + dy).toFixed(1)},${bx.toFixed(1)} ${(by - dy).toFixed(1)},${bx.toFixed(1)} ${by.toFixed(1)}`;
+      }
+      return curve(center(pOut, base), center(pIn, base), w);
     };
     let draft = null;
     function updateCounts() {
@@ -812,10 +900,10 @@
       }
       canvas.classList.add('trace');
       box.querySelectorAll('.node.hi').forEach(el => el.classList.remove('hi'));
-      svg.querySelectorAll('path.hi').forEach(el => el.classList.remove('hi'));
+      svg.querySelectorAll('.wire.hi').forEach(el => el.classList.remove('hi'));
       model.links.forEach((l, i) => {
         if (l.kind === activeKind) {
-          const p = svg.querySelector(`path[data-i="${i}"]`);
+          const p = svg.querySelector(`.wire[data-i="${i}"]`);
           if (p) p.classList.add('hi');
           const na = nodeEls.get(l.a), nb = nodeEls.get(l.b);
           if (na) na.classList.add('hi');
@@ -830,9 +918,9 @@
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
       const base = canvas.getBoundingClientRect();
       svg.innerHTML = model.links.map((l, i) => {
-        const a = ports.get(l.a + ':out'), b = ports.get(l.b + ':in');
-        if (!a || !b) return '';
-        return `<path data-i="${i}" class="k-${l.kind}" d="${curve(center(a, base), center(b, base))}"><title>${esc(nameOf(l.a))} → ${esc(nameOf(l.b))}（${esc(LINK_KIND[l.kind] || '连接')}）· 点击拆线</title></path>`;
+        const d = wirePath(l.a, l.b, base, w);
+        if (!d) return '';
+        return `<g class="wire k-${l.kind}" data-i="${i}"><title>${esc(nameOf(l.a))} → ${esc(nameOf(l.b))}（${esc(LINK_KIND[l.kind] || '连接')}）· 点击拆线</title><path class="wire__hit" d="${d}"/><path class="wire__line" d="${d}"/></g>`;
       }).join('');
       if (draft) svg.appendChild(draft.el);
       if (activeKind) applyKindFilter();
@@ -862,7 +950,9 @@
     const undoCut = () => {
       const item = undoStack.pop();
       if (!item) return;
-      model.links.splice(Math.min(item.i, model.links.length), 0, item.link);
+      if (!model.links.some(l => l.a === item.link.a && l.b === item.link.b)) {
+        model.links.splice(Math.min(item.i, model.links.length), 0, item.link);
+      }
       save(); draw(); toast('已撤销拆线');
     };
     const cut = i => {
@@ -879,12 +969,12 @@
       lastTrace = '';
       canvas.classList.remove('trace');
       box.querySelectorAll('.node.hi').forEach(el => el.classList.remove('hi'));
-      svg.querySelectorAll('path.hi').forEach(el => el.classList.remove('hi'));
+      svg.querySelectorAll('.wire.hi').forEach(el => el.classList.remove('hi'));
     };
     canvas.addEventListener('mouseover', e => {
       if (drag || draft || activeKind) return;
       const node = e.target.closest('.node');
-      const wire = !node && e.target.closest('path[data-i]');
+      const wire = !node && e.target.closest('.wire[data-i]');
       const key = node ? 'n:' + node.dataset.id : wire ? 'w:' + wire.dataset.i : '';
       if (key === lastTrace) return;
       if (!key) { clearTrace(); return; }
@@ -896,7 +986,7 @@
         node.classList.add('hi');
         model.links.forEach((l, i) => {
           if (l.a === id || l.b === id) {
-            const p = svg.querySelector(`path[data-i="${i}"]`);
+            const p = svg.querySelector(`.wire[data-i="${i}"]`);
             if (p) p.classList.add('hi');
             const peer = nodeEls.get(l.a === id ? l.b : l.a);
             if (peer) peer.classList.add('hi');
@@ -918,7 +1008,7 @@
       const node = e.target.closest('.node[data-dev]');
       if (node) { const d = BY_ID.get(node.dataset.dev); if (d) go(d.tab, d.id); }
     });
-    svg.addEventListener('click', e => { const p = e.target.closest('path[data-i]'); if (p) cut(+p.dataset.i); });
+    svg.addEventListener('click', e => { const p = e.target.closest('.wire[data-i]'); if (p) cut(+p.dataset.i); });
     list.addEventListener('click', e => { const b = e.target.closest('[data-cut]'); if (b) cut(+b.dataset.cut); });
     pane.addEventListener('click', e => {
       const lg = e.target.closest('[data-lg-kind]');
@@ -982,8 +1072,12 @@
       }
       if (draft) {
         const b = canvas.getBoundingClientRect();
-        draft.el.setAttribute('d', curve(draft.start, { x: (p.clientX - b.left) / zoom, y: (p.clientY - b.top) / zoom }));
+        draft.el.setAttribute('d', curve(draft.start, { x: (p.clientX - b.left) / zoom, y: (p.clientY - b.top) / zoom }, canvas.offsetWidth));
       }
+    };
+    const onCancel = () => {
+      if (drag) { drag.el.classList.remove('drag'); drag = null; }
+      if (draft) { draft.el.remove(); draft = null; clearSrc(); drawWires(); }
     };
     const onUp = e => {
       if (drag) { drag.el.classList.remove('drag'); drag = null; save(); }
@@ -1017,6 +1111,7 @@
     window.addEventListener('touchmove', onMove, { passive: false });
     window.addEventListener('mouseup', onUp);
     window.addEventListener('touchend', onUp);
+    window.addEventListener('touchcancel', onCancel);
     window.addEventListener('resize', drawSoon);
     window.addEventListener('keydown', onTopoKey);
     let ro = null;
@@ -1029,17 +1124,14 @@
       window.removeEventListener('touchmove', onMove);
       window.removeEventListener('mouseup', onUp);
       window.removeEventListener('touchend', onUp);
+      window.removeEventListener('touchcancel', onCancel);
       window.removeEventListener('resize', drawSoon);
       window.removeEventListener('keydown', onTopoKey);
       if (ro) ro.disconnect();
       if (raf) cancelAnimationFrame(raf);
       topoOff = null;
     };
-    $('#topoReset').addEventListener('click', () => {
-      store.del(TOPO_KEY);
-      renderStage();
-      toast('已重置布局与连线');
-    });
+    resetBtn.addEventListener('click', () => resetTopology(false));
     // 若画布略宽于当前桌面视口，自动轻度适配以减少横向滚动条
     if (!FLOW.matches && stageEl.clientWidth > 0 && stageEl.clientWidth < BASE_W) fitZoom();
     else applyZoom(1);
@@ -1117,7 +1209,7 @@
     { label: '一键展开 / 收起全部规格', sub: '清单 ↔ 全规格（E）', icon: 'doc', run: () => setMode() },
     { label: '切换配色', sub: THEMES.map(t => t.name).join(' / ') + '（T）', icon: 'bolt', run: cycleTheme },
     { label: '复制当前条目链接', sub: '深链直达检视器', icon: 'link', run: () => act('link') },
-    { label: '重置拓扑布局', sub: '恢复默认节点位置与连线', icon: 'reset', run: () => { store.del(TOPO_KEY); if (state.tab === 'topology') renderStage(); else go('topology'); toast('已重置'); } }
+    { label: '重置拓扑布局', sub: '恢复默认节点位置与连线', icon: 'reset', run: () => resetTopology(true) }
   ];
   function setQuery(q) {
     input.value = q;
@@ -1130,8 +1222,9 @@
   function buildResults() {
     const toks = tokens();
     const out = [];
+    const tm = topoMeta();
     const tabsHit = TABS.filter(t => !toks.length || hit(`${t.name} ${t.label} ${t.short} ${t.id}`.toLowerCase(), toks));
-    tabsHit.forEach(t => out.push({ group: '分区', icon: TAB_ICON[t.id], title: `${t.idx} · ${t.label}`, sub: t.id === 'topology' ? `${TOPO_SEED.nodes.length} 节点` : `${BY_TAB[t.id].length} 条`, run: () => go(t.id) }));
+    tabsHit.forEach(t => out.push({ group: '分区', icon: TAB_ICON[t.id], title: `${t.idx} · ${t.label}`, sub: t.id === 'topology' ? `${TOPO_SEED.nodes.length} 节点 · ${tm.linkCount} 链路` : `${BY_TAB[t.id].length} 条`, run: () => go(t.id) }));
     if (!toks.length) {
       distOf(DEVICES).forEach(([s, n]) => {
         out.push({
@@ -1233,7 +1326,14 @@
     if (e.key === 'ArrowDown') { e.preventDefault(); setCursor(cursor + 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setCursor(cursor - 1); }
     else if (e.key === 'Enter') { e.preventDefault(); clearTimeout(palT); state.q = input.value.trim(); results = buildResults(); runResult(Math.min(cursor, results.length - 1)); }
-    else if (e.key === 'Tab') e.preventDefault();
+  });
+  pal.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const f = [...pal.querySelectorAll('input, button:not([hidden]):not([disabled])')];
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
   palList.addEventListener('mousemove', e => { const it = e.target.closest('[data-run]'); if (it && +it.dataset.run !== cursor) setCursor(+it.dataset.run); });
 
@@ -1255,7 +1355,7 @@
 
   document.addEventListener('click', e => {
     if (e.target.closest('#toastAct')) {
-      if (toastActFn) { const fn = toastActFn; toastActFn = null; $('#toast').classList.remove('show'); fn(); }
+      if (toastActFn) { const fn = toastActFn; toastActFn = null; clearTimeout(toastT); $('#toast').classList.remove('show', 'has-act'); fn(); }
       return;
     }
     if (e.target.closest('#listFilterClr')) {
@@ -1429,6 +1529,7 @@
     renderStage();
     tickClock();
     setInterval(tickClock, 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tickClock(); });
     if (h.d && FLOW.matches) openOverlay();
     persist(false);
     if (h.q) openPalette(h.q);
