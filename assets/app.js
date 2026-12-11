@@ -146,6 +146,8 @@
     ['nubia Z60S Pro', 'nubia-z60s-pro'], ['Z60S Pro', 'nubia-z60s-pro'],
     ['LG G7 ThinQ', 'lg-g7-thinq'], ['LG G7', 'lg-g7-thinq'], ['G7 Quad DAC', 'lg-g7-thinq'],
     ['铨兴 酷芯客 P300', 'node-02'], ['铨兴 P300', 'node-02'],
+    ['Micron 2450 256GB', 'node-04'], ['Micron 2450', 'node-04'],
+    ['Toshiba XG3 THNSN5128GPU7', 'toshiba-xg3-128gb'], ['Toshiba THNSN5128GPU7', 'toshiba-xg3-128gb'], ['THNSN5128GPU7', 'toshiba-xg3-128gb'], ['Toshiba 128G', 'toshiba-xg3-128gb'],
     ['蜗牛星际', 'star-snail-4-bay'],
     ['Quadro P400', 'quadro-p400-2gb'],
     ['蓝宝石 R7 240', 'sapphire-radeon-r7'], ['R7 240', 'sapphire-radeon-r7'],

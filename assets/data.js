@@ -250,7 +250,7 @@ const DEVICES = [
     "flag": "6W 极低待机",
     "title": "中柏 Jumper N100 双网口迷你主机",
     "sub": "32GB 扩容 · 飞牛OS (fnOS) 常驻 QQ 机器人与 AdGuard 广告过滤",
-    "tags": "n100 jumper 中柏 双网口 迷你主机 32g 飞牛 fnos qq机器人 napcat astrobot adguard docker gracemont 6w thnsn5128gpu7",
+    "tags": "n100 jumper 中柏 双网口 迷你主机 32g 飞牛 fnos qq机器人 napcat astrobot adguard docker gracemont 6w micron 2450 256g 2230 nvme",
     "specs": [
       [
         "SoC",
@@ -265,9 +265,9 @@ const DEVICES = [
         "Gloway (光威) 32GB DDR4 2666MHz SO-DIMM"
       ],
       [
-        "存储配置 (2盘 · 628GB)",
+        "存储配置 (2盘 · 756GB)",
         [
-          "OS: Toshiba XG3 THNSN5128GPU7 128GB M.2 2280 PCIe 3.0 x4 NVMe · 读 2100 / 写 600 · 拆自报废的 MSI GT73EVR",
+          "OS: Micron (美光) 2450 256GB M.2 2230 PCIe Gen4 x4 NVMe · DRAM-less / HMB · 读约 3000 / 写约 1600MB/s · 2026.12 从朋友处收回后装入，替下 Toshiba XG3 THNSN5128GPU7 128GB",
           "Data SSD: 梵想 S100 Pro 500GB 2.5\" SATA 6Gb/s · 标称读约 550MB/s"
         ]
       ],
@@ -278,7 +278,7 @@ const DEVICES = [
     ],
     "footL": "QQ 机器人 + 广告过滤 7×24 常驻",
     "footR": "24×365 不间断运行",
-    "storageGB": 628
+    "storageGB": 756
   },
   {
     "id": "mobile-01",
@@ -628,7 +628,7 @@ const DEVICES = [
       ],
       [
         "RAM/ROM",
-        "16GB (8GB × 2) Kingston DDR4-2400 OEM + Toshiba XG3 THNSN5128GPU7 128GB M.2 2280 PCIe 3.0 x4 + HGST HTS721010A9E630 1TB 2.5\" 7200RPM 32MB（报废后两块盘均拆下留用：Toshiba 128G 现为 NODE-04 系统盘，HGST 1TB 现装在 NODE-03 存储阵列）"
+        "16GB (8GB × 2) Kingston DDR4-2400 OEM + Toshiba XG3 THNSN5128GPU7 128GB M.2 2280 PCIe 3.0 x4 + HGST HTS721010A9E630 1TB 2.5\" 7200RPM 32MB（报废后两块盘均拆下留用：Toshiba 128G 曾任 NODE-04 系统盘，2026.12 换下进仓储；HGST 1TB 现装在 NODE-03 存储阵列）"
       ],
       [
         "屏幕",
@@ -1679,35 +1679,35 @@ const DEVICES = [
     "footR": "Sold Out"
   },
   {
-    "id": "micron-2450-256gb",
+    "id": "toshiba-xg3-128gb",
     "tab": "spares",
-    "status": "spare",
+    "status": "vault",
     "group": "存储备件",
-    "badge": "M.2 2230 高速拆机盘",
-    "flag": "借出 (朋友)",
-    "title": "Micron (美光) 2450 256GB PCIe Gen4 x4 NVMe SSD",
-    "sub": "短槽 2230 拆机盘，Steam Deck / 轻薄本短槽专用规格",
-    "tags": "美光 2450 256g nvme pcie 4.0 ssd 2230 借出 micron",
+    "badge": "M.2 2280 PCIe 3.0 拆机盘",
+    "flag": "NODE-04 换下",
+    "title": "Toshiba XG3 THNSN5128GPU7 128GB NVMe SSD",
+    "sub": "原拆自报废的 MSI GT73EVR，曾任 NODE-04 系统盘；2026.12 被从朋友处收回的 Micron 2450 256GB 替下进仓储",
+    "tags": "toshiba 东芝 xg3 thnsn5128gpu7 128g m.2 2280 pcie 3.0 nvme ssd 固态 node-04 msi gt73evr 下机 仓库",
     "specs": [
       [
-        "规格",
-        "Micron 2450 · M.2 2230 (22×30mm) · PCIe Gen4 x4 NVMe · DRAM-less / HMB"
+        "型号",
+        "Toshiba XG3 · THNSN5128GPU7 · M.2 2280 · PCIe 3.0 x4 NVMe"
       ],
       [
         "性能",
-        "顺序读约 3000MB/s · 写约 1600MB/s（2230 / 256GB 档）"
+        "顺序读约 2100MB/s · 写约 600MB/s"
       ],
       [
-        "功耗",
-        "低功耗 OEM 盘，Modern Standby / 休眠功耗面向轻薄本与掌机"
+        "容量",
+        "128GB"
       ],
       [
-        "用途",
-        "适配 Steam Deck、部分超极本短槽。目前借给朋友使用"
+        "履历",
+        "拆自 2025 年报废的 MSI GT73EVR 7RD Titan → 装入 NODE-04 (N100) 作系统盘 → 2026.12 被收回的 Micron 2450 256GB 替下，转入仓储"
       ]
     ],
-    "footL": "2230 短槽 Gen4",
-    "footR": "借出"
+    "footL": "XG3 128GB · 下机留用",
+    "footR": "仓储"
   },
   {
     "id": "hp-s700-500gb",
@@ -2679,7 +2679,8 @@ const HISTORY = [
       "台式机调换 (2026.10)：两台台式机对调内存与电源，NODE-02 换上光威 32GB 3600C18（收紧至 DDR4 3600 CL16-18-18-36）与长城 850W 铂金电源，台电 32GB 与航嘉 750W 换到 NODE-01；NODE-02 的 WD5000AAKX-001CA0 换成闲置的铨兴 P300 512G NVMe，蓝盘下机进仓储。",
       "AM4 平台出手：NODE-01 的 R7 5700X + 华擎 B450M-HDV R1.0 + 台电 32GB DDR4 打包 1500 元卖出，从 2020 年 R5 2600 起用的 B450M 主板就此退役；4070 SUPER 与硬盘留用。",
       "主力机换 AM5：AMD Ryzen™ 7 9800X3D (Zen 5, 8C/16T, 96MB 3D V-Cache) + 影驰 B650M Wi-Fi 黑武士 PLUS V2 + 金邦 32GB (16G×2) DDR5-4800 美光颗粒（运行 DDR5-5600 CL38）+ ASUS Dual 雪豹 RTX 4070 SUPER EVO OC 12GB + 梵想 S790E 1T（恢复 PCIe 4.0 满速）+ 幻隐 HS2000 1T + ORICO Y20 1T + 新增 WD Green SN3000 1T + 新购长城华夏·汉 850W 全模组电源；WD10EZEX 机械盘下机进仓储，航嘉 750W 出手。",
-      "iOS 小屏补位 (2026.12)：新增美版 Apple iPhone SE (第3代 · A2595 · 64GB)，以 A15 Bionic + 4.7 英寸护眼 LCD + 实体 Touch ID + 实体 nano-SIM / 双 eSIM 补齐阵营中的 iOS 生态与轻量化海外通信节点。"
+      "iOS 小屏补位 (2026.12)：新增美版 Apple iPhone SE (第3代 · A2595 · 64GB)，以 A15 Bionic + 4.7 英寸护眼 LCD + 实体 Touch ID + 实体 nano-SIM / 双 eSIM 补齐阵营中的 iOS 生态与轻量化海外通信节点。",
+      "NODE-04 系统盘升级 (2026.12)：从朋友处收回外借的 Micron 2450 256GB (M.2 2230 PCIe 4.0 x4) 装入中柏 N100 双网口迷你主机作系统盘，替下原 Toshiba XG3 THNSN5128GPU7 128GB（下机转入仓储）。"
     ]
   },
   {
